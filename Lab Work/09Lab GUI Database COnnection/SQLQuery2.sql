@@ -1,0 +1,2 @@
+create dabase mydb;
+Go;
