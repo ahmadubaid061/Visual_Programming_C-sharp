@@ -24,7 +24,7 @@ namespace DelegatesDemo
         // 4. A function that accepts a delegate (a function) as a parameter
         static void CalculateAndPrint(int num1, int num2, MathOperation operation)
         {
-            int result = operation(num1, num2); // Call the passed-in function
+            int result = operation?.Invoke(num1, num2) ?? 0; // Call the passed-in function
             Console.WriteLine("Result: " + result);
         }
 
