@@ -1,3 +1,7 @@
+// Create an anonymous type to store a product's name, price, and category. Display all three properties. Then
+// create a second anonymous object for another product and explain whether the two objects have the same
+// anonymous type
+
 using System;
 namespace anonymousTypeDemo
 {
