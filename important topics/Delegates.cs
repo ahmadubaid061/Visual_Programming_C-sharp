@@ -25,6 +25,7 @@ namespace DelegatesDemo
         static void CalculateAndPrint(int num1, int num2, MathOperation operation)
         {
             int result = operation?.Invoke(num1, num2) ?? 0; // Call the passed-in function
+            //the invoke method is used to call the method that the delegate points to. The null-conditional operator (?.) ensures that if the delegate is null, it won't throw an exception, and instead will return 0.
             Console.WriteLine("Result: " + result);
         }
 
