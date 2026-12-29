@@ -76,5 +76,45 @@ namespace HamSafar.Classes
                 return false;
             }
         }
+
+        public static DataTable GetVehicles()
+        {
+            return GetTable("SELECT VehicleId, Type, Model, Color, LicenseNo, FarePerKm, Status " +
+                            "FROM Vehicles WHERE Status <> 'Removed'");
+        }
+
+        // id = 0 adds a new vehicle, otherwise updates it.
+        // Returns false if the license number already exists.
+        public static bool SaveVehicle(Vehicle v)
+        {
+            string sql = v.Id == 0
+                ? "INSERT INTO Vehicles (Type, Model, Color, LicenseNo, FarePerKm) " +
+                  "VALUES (@type, @model, @color, @license, @fare)"
+                : "UPDATE Vehicles SET Type=@type, Model=@model, Color=@color, " +
+                  "LicenseNo=@license, FarePerKm=@fare WHERE VehicleId=@id";
+            try
+            {
+                Execute(sql,
+                    new SqlParameter("@type", v.Type.ToString()),
+                    new SqlParameter("@model", v.Model),
+                    new SqlParameter("@color", v.Color),
+                    new SqlParameter("@license", v.LicenseNo),
+                    new SqlParameter("@fare", v.FarePerKm),
+                    new SqlParameter("@id", v.Id));
+                return true;
+            }
+            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+            {
+                return false;
+            }
+        }
+
+        // A booked vehicle cannot be removed
+        public static bool RemoveVehicle(int id)
+        {
+            return Execute("UPDATE Vehicles SET Status='Removed' " +
+                           "WHERE VehicleId=@id AND Status='Available'",
+                           new SqlParameter("@id", id)) > 0;
+        }
     }
 }

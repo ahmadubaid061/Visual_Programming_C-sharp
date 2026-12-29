@@ -106,6 +106,7 @@
             this.dgvVehicles.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvVehicles.Size = new System.Drawing.Size(446, 150);
             this.dgvVehicles.TabIndex = 13;
+            this.dgvVehicles.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVehicles_CellClick);
             // 
             // label6
             // 
@@ -138,6 +139,7 @@
             this.btnAdd.TabIndex = 6;
             this.btnAdd.Text = "Add";
             this.btnAdd.UseVisualStyleBackColor = false;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnRemove
             // 
@@ -248,6 +250,7 @@
             this.Controls.Add(this.panel1);
             this.Name = "manageVehiclesForm";
             this.Text = "manageVehiclesForm";
+            this.Load += new System.EventHandler(this.manageVehiclesForm_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVehicles)).EndInit();
