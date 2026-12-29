@@ -160,5 +160,50 @@ namespace HamSafar.Classes
                 }
             }
         }
+
+        public static DataTable GetRides(int userId)
+        {
+            return GetTable(
+                "SELECT r.RideId, r.BookedAt, p.Name AS Pickup, d.Name AS Destination, " +
+                "v.Type, v.LicenseNo, r.DistanceKm, r.Fare, r.Status " +
+                "FROM Rides r " +
+                "JOIN Vehicles v ON v.VehicleId = r.VehicleId " +
+                "JOIN Locations p ON p.LocationId = r.PickupId " +
+                "JOIN Locations d ON d.LocationId = r.DestinationId " +
+                "WHERE r.UserId = @user ORDER BY r.BookedAt DESC",
+                new SqlParameter("@user", userId));
+        }
+
+        // Completes or cancels a ride and frees the vehicle
+        public static bool FinishRide(int rideId, int userId, RideStatus status)
+        {
+            return Execute(
+                "SET XACT_ABORT ON; BEGIN TRAN; " +
+                "UPDATE Vehicles SET Status='Available' WHERE VehicleId IN " +
+                "(SELECT VehicleId FROM Rides WHERE RideId=@ride AND UserId=@user AND Status='Booked'); " +
+                "UPDATE Rides SET Status=@status " +
+                "WHERE RideId=@ride AND UserId=@user AND Status='Booked'; COMMIT;",
+                new SqlParameter("@ride", rideId),
+                new SqlParameter("@user", userId),
+                new SqlParameter("@status", status.ToString())) > 0;
+        }
+
+        public static DataTable GetUser(int userId)
+        {
+            return GetTable("SELECT Name, Phone FROM Users WHERE UserId=@id",
+                            new SqlParameter("@id", userId));
+        }
+
+        // An empty password keeps the old one
+        public static void UpdateProfile(int userId, string name, string phone, string password)
+        {
+            Execute("UPDATE Users SET Name=@name, Phone=@phone, " +
+                    "Password = CASE WHEN @password='' THEN Password ELSE @password END " +
+                    "WHERE UserId=@id",
+                    new SqlParameter("@name", name),
+                    new SqlParameter("@phone", phone),
+                    new SqlParameter("@password", password),
+                    new SqlParameter("@id", userId));
+        }
     }
 }

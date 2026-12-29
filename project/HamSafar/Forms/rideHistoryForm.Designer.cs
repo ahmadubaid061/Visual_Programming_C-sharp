@@ -63,7 +63,7 @@
             this.btnCancel.TabIndex = 18;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = false;
-            this.btnCancel.Click += new System.EventHandler(this.btnConfirm_Click);
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // dgvRides
             // 
@@ -76,6 +76,7 @@
             this.dgvRides.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvRides.Size = new System.Drawing.Size(504, 222);
             this.dgvRides.TabIndex = 13;
+            this.dgvRides.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRides_CellClick);
             // 
             // btnComplete
             // 
@@ -88,7 +89,7 @@
             this.btnComplete.TabIndex = 6;
             this.btnComplete.Text = "Complete";
             this.btnComplete.UseVisualStyleBackColor = false;
-            this.btnComplete.Click += new System.EventHandler(this.btnSearch_Click);
+            this.btnComplete.Click += new System.EventHandler(this.btnComplete_Click);
             // 
             // btnBack
             // 

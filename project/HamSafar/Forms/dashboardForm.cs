@@ -33,5 +33,19 @@ namespace HamSafar.Forms
             new bookRideForm().ShowDialog();
             Show();
         }
+
+        private void btnHistory_Click(object sender, EventArgs e)
+        {
+            Hide();
+            new rideHistoryForm().ShowDialog();
+            Show();
+        }
+
+        private void btnProfile_Click(object sender, EventArgs e)
+        {
+            Hide();
+            new profileForm().ShowDialog();
+            Show();
+        }
     }
 }

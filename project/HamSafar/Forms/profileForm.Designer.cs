@@ -105,6 +105,7 @@
             this.btnSave.TabIndex = 6;
             this.btnSave.Text = "Save";
             this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnBack
             // 
@@ -116,7 +117,7 @@
             this.btnBack.TabIndex = 5;
             this.btnBack.Text = "Back";
             this.btnBack.UseVisualStyleBackColor = false;
-            this.btnBack.Click += new System.EventHandler(this.btnLogin_Click);
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // txtNewPassword
             // 
@@ -155,6 +156,7 @@
             this.Controls.Add(this.panel1);
             this.Name = "profileForm";
             this.Text = "profileForm";
+            this.Load += new System.EventHandler(this.profileForm_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);
