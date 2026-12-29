@@ -116,5 +116,49 @@ namespace HamSafar.Classes
                            "WHERE VehicleId=@id AND Status='Available'",
                            new SqlParameter("@id", id)) > 0;
         }
+
+        public static DataTable GetLocations()
+        {
+            return GetTable("SELECT LocationId, Name FROM Locations ORDER BY Name");
+        }
+
+        public static DataTable GetAvailableVehicles(string type)
+        {
+            return GetTable("SELECT VehicleId, Type, Model, Color, LicenseNo, FarePerKm " +
+                            "FROM Vehicles WHERE Status='Available' AND Type=@type",
+                            new SqlParameter("@type", type));
+        }
+
+        // Returns false if the vehicle was already taken
+        public static bool BookRide(int userId, int vehicleId, int pickupId,
+                                    int destinationId, decimal km, decimal fare)
+        {
+            using (SqlConnection con = new SqlConnection(ConnectionString))
+            {
+                con.Open();
+                using (SqlTransaction tx = con.BeginTransaction())
+                {
+                    SqlCommand update = new SqlCommand(
+                        "UPDATE Vehicles SET Status='Booked' " +
+                        "WHERE VehicleId=@vehicle AND Status='Available'", con, tx);
+                    update.Parameters.AddWithValue("@vehicle", vehicleId);
+                    if (update.ExecuteNonQuery() == 0) return false;
+
+                    SqlCommand insert = new SqlCommand(
+                        "INSERT INTO Rides (UserId, VehicleId, PickupId, DestinationId, DistanceKm, Fare) " +
+                        "VALUES (@user, @vehicle, @pickup, @destination, @km, @fare)", con, tx);
+                    insert.Parameters.AddWithValue("@user", userId);
+                    insert.Parameters.AddWithValue("@vehicle", vehicleId);
+                    insert.Parameters.AddWithValue("@pickup", pickupId);
+                    insert.Parameters.AddWithValue("@destination", destinationId);
+                    insert.Parameters.AddWithValue("@km", km);
+                    insert.Parameters.AddWithValue("@fare", fare);
+                    insert.ExecuteNonQuery();
+
+                    tx.Commit();
+                    return true;
+                }
+            }
+        }
     }
 }

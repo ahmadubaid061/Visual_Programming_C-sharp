@@ -74,6 +74,7 @@
             this.btnBookRide.TabIndex = 1;
             this.btnBookRide.Text = "Book Ride";
             this.btnBookRide.UseVisualStyleBackColor = false;
+            this.btnBookRide.Click += new System.EventHandler(this.btnBookRide_Click);
             // 
             // btnHistory
             // 

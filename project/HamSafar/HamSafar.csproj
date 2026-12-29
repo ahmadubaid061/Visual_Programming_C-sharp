@@ -49,6 +49,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Classes\CityData.cs" />
+    <Compile Include="Classes\CityGraph.cs" />
     <Compile Include="Classes\Database.cs" />
     <Compile Include="Classes\Vehicle.cs" />
     <Compile Include="Forms\bookRideForm.cs">

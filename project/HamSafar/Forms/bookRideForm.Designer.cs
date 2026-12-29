@@ -29,19 +29,19 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnConfirm = new System.Windows.Forms.Button();
+            this.lblFare = new System.Windows.Forms.Label();
+            this.cmbType = new System.Windows.Forms.ComboBox();
+            this.cmbDestination = new System.Windows.Forms.ComboBox();
+            this.cmbPickup = new System.Windows.Forms.ComboBox();
+            this.dgvVehicles = new System.Windows.Forms.DataGridView();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.btnSearch = new System.Windows.Forms.Button();
-            this.btnBack = new System.Windows.Forms.Button();
             this.lblDistance = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.dgvVehicles = new System.Windows.Forms.DataGridView();
-            this.cmbPickup = new System.Windows.Forms.ComboBox();
-            this.cmbDestination = new System.Windows.Forms.ComboBox();
-            this.cmbType = new System.Windows.Forms.ComboBox();
-            this.lblFare = new System.Windows.Forms.Label();
-            this.btnConfirm = new System.Windows.Forms.Button();
+            this.btnBack = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVehicles)).BeginInit();
             this.SuspendLayout();
@@ -49,6 +49,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.panel1.Controls.Add(this.btnBack);
             this.panel1.Controls.Add(this.btnConfirm);
             this.panel1.Controls.Add(this.lblFare);
             this.panel1.Controls.Add(this.cmbType);
@@ -58,7 +59,6 @@
             this.panel1.Controls.Add(this.label6);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.btnSearch);
-            this.panel1.Controls.Add(this.btnBack);
             this.panel1.Controls.Add(this.lblDistance);
             this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.label1);
@@ -66,6 +66,69 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(492, 483);
             this.panel1.TabIndex = 2;
+            // 
+            // btnConfirm
+            // 
+            this.btnConfirm.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.btnConfirm.Font = new System.Drawing.Font("Stencil", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnConfirm.ForeColor = System.Drawing.SystemColors.HighlightText;
+            this.btnConfirm.Location = new System.Drawing.Point(198, 398);
+            this.btnConfirm.Name = "btnConfirm";
+            this.btnConfirm.Size = new System.Drawing.Size(111, 41);
+            this.btnConfirm.TabIndex = 18;
+            this.btnConfirm.Text = "Confirm";
+            this.btnConfirm.UseVisualStyleBackColor = false;
+            this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
+            // 
+            // lblFare
+            // 
+            this.lblFare.AutoSize = true;
+            this.lblFare.Font = new System.Drawing.Font("Segoe UI Black", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFare.Location = new System.Drawing.Point(270, 348);
+            this.lblFare.Name = "lblFare";
+            this.lblFare.Size = new System.Drawing.Size(39, 19);
+            this.lblFare.TabIndex = 17;
+            this.lblFare.Text = "Fare";
+            // 
+            // cmbType
+            // 
+            this.cmbType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbType.FormattingEnabled = true;
+            this.cmbType.Location = new System.Drawing.Point(213, 300);
+            this.cmbType.Name = "cmbType";
+            this.cmbType.Size = new System.Drawing.Size(185, 21);
+            this.cmbType.TabIndex = 16;
+            // 
+            // cmbDestination
+            // 
+            this.cmbDestination.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbDestination.FormattingEnabled = true;
+            this.cmbDestination.Location = new System.Drawing.Point(213, 269);
+            this.cmbDestination.Name = "cmbDestination";
+            this.cmbDestination.Size = new System.Drawing.Size(185, 21);
+            this.cmbDestination.TabIndex = 15;
+            // 
+            // cmbPickup
+            // 
+            this.cmbPickup.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbPickup.FormattingEnabled = true;
+            this.cmbPickup.Location = new System.Drawing.Point(213, 235);
+            this.cmbPickup.Name = "cmbPickup";
+            this.cmbPickup.Size = new System.Drawing.Size(185, 21);
+            this.cmbPickup.TabIndex = 14;
+            // 
+            // dgvVehicles
+            // 
+            this.dgvVehicles.AllowUserToAddRows = false;
+            this.dgvVehicles.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvVehicles.Location = new System.Drawing.Point(21, 62);
+            this.dgvVehicles.MultiSelect = false;
+            this.dgvVehicles.Name = "dgvVehicles";
+            this.dgvVehicles.ReadOnly = true;
+            this.dgvVehicles.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvVehicles.Size = new System.Drawing.Size(446, 150);
+            this.dgvVehicles.TabIndex = 13;
+            this.dgvVehicles.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVehicles_CellClick);
             // 
             // label6
             // 
@@ -100,19 +163,7 @@
             this.btnSearch.TabIndex = 6;
             this.btnSearch.Text = "Search";
             this.btnSearch.UseVisualStyleBackColor = false;
-            // 
-            // btnBack
-            // 
-            this.btnBack.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.btnBack.Font = new System.Drawing.Font("Stencil", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBack.ForeColor = System.Drawing.SystemColors.HighlightText;
-            this.btnBack.Location = new System.Drawing.Point(315, 398);
-            this.btnBack.Name = "btnBack";
-            this.btnBack.Size = new System.Drawing.Size(110, 41);
-            this.btnBack.TabIndex = 5;
-            this.btnBack.Text = "Back";
-            this.btnBack.UseVisualStyleBackColor = false;
-            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
             // 
             // lblDistance
             // 
@@ -143,67 +194,18 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Book RIde";
             // 
-            // dgvVehicles
+            // btnBack
             // 
-            this.dgvVehicles.AllowUserToAddRows = false;
-            this.dgvVehicles.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvVehicles.Location = new System.Drawing.Point(21, 62);
-            this.dgvVehicles.MultiSelect = false;
-            this.dgvVehicles.Name = "dgvVehicles";
-            this.dgvVehicles.ReadOnly = true;
-            this.dgvVehicles.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvVehicles.Size = new System.Drawing.Size(446, 150);
-            this.dgvVehicles.TabIndex = 13;
-            // 
-            // cmbPickup
-            // 
-            this.cmbPickup.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbPickup.FormattingEnabled = true;
-            this.cmbPickup.Location = new System.Drawing.Point(213, 235);
-            this.cmbPickup.Name = "cmbPickup";
-            this.cmbPickup.Size = new System.Drawing.Size(185, 21);
-            this.cmbPickup.TabIndex = 14;
-            // 
-            // cmbDestination
-            // 
-            this.cmbDestination.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbDestination.FormattingEnabled = true;
-            this.cmbDestination.Location = new System.Drawing.Point(213, 269);
-            this.cmbDestination.Name = "cmbDestination";
-            this.cmbDestination.Size = new System.Drawing.Size(185, 21);
-            this.cmbDestination.TabIndex = 15;
-            // 
-            // cmbType
-            // 
-            this.cmbType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbType.FormattingEnabled = true;
-            this.cmbType.Location = new System.Drawing.Point(213, 300);
-            this.cmbType.Name = "cmbType";
-            this.cmbType.Size = new System.Drawing.Size(185, 21);
-            this.cmbType.TabIndex = 16;
-            // 
-            // lblFare
-            // 
-            this.lblFare.AutoSize = true;
-            this.lblFare.Font = new System.Drawing.Font("Segoe UI Black", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFare.Location = new System.Drawing.Point(270, 348);
-            this.lblFare.Name = "lblFare";
-            this.lblFare.Size = new System.Drawing.Size(39, 19);
-            this.lblFare.TabIndex = 17;
-            this.lblFare.Text = "Fare";
-            // 
-            // btnConfirm
-            // 
-            this.btnConfirm.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.btnConfirm.Font = new System.Drawing.Font("Stencil", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnConfirm.ForeColor = System.Drawing.SystemColors.HighlightText;
-            this.btnConfirm.Location = new System.Drawing.Point(198, 398);
-            this.btnConfirm.Name = "btnConfirm";
-            this.btnConfirm.Size = new System.Drawing.Size(111, 41);
-            this.btnConfirm.TabIndex = 18;
-            this.btnConfirm.Text = "Confirm";
-            this.btnConfirm.UseVisualStyleBackColor = false;
-            this.btnConfirm.Click += new System.EventHandler(this.button1_Click);
+            this.btnBack.BackColor = System.Drawing.Color.DarkSlateGray;
+            this.btnBack.Font = new System.Drawing.Font("Stencil", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBack.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnBack.Location = new System.Drawing.Point(315, 398);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(103, 41);
+            this.btnBack.TabIndex = 19;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click_2);
             // 
             // bookRideForm
             // 
@@ -214,6 +216,7 @@
             this.Controls.Add(this.panel1);
             this.Name = "bookRideForm";
             this.Text = "bookRideForm";
+            this.Load += new System.EventHandler(this.bookRideForm_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVehicles)).EndInit();
@@ -227,7 +230,6 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Button btnSearch;
-        private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Label lblDistance;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
@@ -237,5 +239,6 @@
         private System.Windows.Forms.ComboBox cmbDestination;
         private System.Windows.Forms.Label lblFare;
         private System.Windows.Forms.Button btnConfirm;
+        private System.Windows.Forms.Button btnBack;
     }
 }

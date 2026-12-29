@@ -26,5 +26,12 @@ namespace HamSafar.Forms
         {
             Close();
         }
+
+        private void btnBookRide_Click(object sender, EventArgs e)
+        {
+            Hide();
+            new bookRideForm().ShowDialog();
+            Show();
+        }
     }
 }
