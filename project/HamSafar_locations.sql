@@ -1,6 +1,5 @@
 USE HamSafarDB;
 GO
--- Adds only the names that are missing, so it is safe to run again
 INSERT INTO Locations (Name)
 SELECT v.Name FROM (VALUES
     (N'G-5'),

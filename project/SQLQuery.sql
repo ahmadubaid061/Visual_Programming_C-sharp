@@ -1,4 +1,4 @@
--- HamSafar APP: database and tables (run once in SSMS)
+
 IF DB_ID('HamSafarDB') IS NULL
     CREATE DATABASE HamSafarDB;
 GO
